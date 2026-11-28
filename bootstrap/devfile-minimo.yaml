@@ -1,0 +1,42 @@
+# Devfile mínimo: cria o workspace SEM clonar nenhum repositório.
+# Use quando o cluster não alcança o Git (ver README, seção 2).
+# O kit é levado depois, como pacote .tar.gz, para /projects/coding-agent-kit.
+# Sem "postStart": o kit ainda não existe quando o workspace sobe.
+schemaVersion: 2.2.0
+metadata:
+  name: devspace-lab-codiagent
+  attributes:
+    # Volume persistente por workspace. Se o cluster aceitar apenas storage
+    # efemero, os dados (tasks/, memory-bank/, inbox/) SOMEM ao parar o
+    # workspace. Nesse caso, rode o comando "backup" antes de parar e baixe o
+    # arquivo para um local aprovado pelo cliente.
+    controller.devfile.io/storage-type: per-workspace
+components:
+  - name: udi
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi8-latest
+      memoryRequest: 512Mi
+      memoryLimit: 2Gi
+      cpuRequest: 100m
+      cpuLimit: "1"
+      mountSources: true
+      sourceMapping: /projects
+      env:
+        - name: AGENT_KIT_DIR
+          value: /projects/coding-agent-kit
+commands:
+  - id: init-workspace
+    exec:
+      component: udi
+      workingDir: ${AGENT_KIT_DIR}
+      commandLine: bash scripts/init-workspace.sh
+  - id: init-workspace-bloquear-push
+    exec:
+      component: udi
+      workingDir: ${AGENT_KIT_DIR}
+      commandLine: bash scripts/init-workspace.sh --bloquear-push
+  - id: backup
+    exec:
+      component: udi
+      workingDir: ${AGENT_KIT_DIR}
+      commandLine: bash scripts/backup.sh

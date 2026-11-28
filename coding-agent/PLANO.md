@@ -92,7 +92,9 @@ Repositório único que o Dev Spaces clona para criar o workspace. Remoto previs
 | `.vscode/` | Extensões Copilot e Copilot Chat |
 | `.gitignore` | Versiona o kit; ignora dados (`tasks/*` exceto `_templates/`, `memory-bank/`, `inbox/`, `backups/`), o marcador `.persistencia-teste.txt` e segredos |
 | `.gitattributes` | `*.sh` com `eol=lf` |
-| `README.md` | Criar workspace, teste de persistência, uso do kit |
+| `README.md` | Criar workspace, alternativa sem Git, teste de persistência, uso do kit |
+| `bootstrap/devfile-minimo.yaml` | Devfile sem clone de repositório, para quando o cluster não alcança o Git. O kit fica em `/projects/coding-agent-kit` |
+| `bootstrap/empacotar-kit.ps1` | Gera `dist/coding-agent-kit.tar.gz` com `git archive` (só arquivos versionados, sem dados). `dist/` é ignorado pelo Git |
 
 Dentro do kit:
 
@@ -208,7 +210,7 @@ Fim de sessão: o agente lembra de rodar `scripts/backup.sh` (e commit local, se
 | 0 | Decisões abertas (§9) respondidas | Teste de persistência feito no ambiente do cliente (§3.2), política de dados confirmada, forma de carregar rules no Copilot/StackSpot validada (§3.3) |
 | 1 | **CONCLUÍDA.** **Kit (camada A)** em `coding-agent-kit/`: `AGENTS.md`, `rules/` (0100–0600, 9999), templates de tarefa, `nova-tarefa.sh`, `gerar-indices.sh`, `backup.sh`, pontes para Copilot/Claude/Cline e texto para StackSpot. Sem dado do cliente | Scripts testados em cópia temporária (WSL/bash): criação de tarefas HIS/INC/TSK, validação de ID, bloqueio de duplicado, índice e backup. **Ainda não testado**: um agente real carregando as rules (ver §11) |
 | 1a | Repositório/workspace `devspace-lab-codiagent`: `devfile.yaml`, `.che/`, `.vscode/`, `.gitignore`, `.gitattributes`, `README.md`, `init-workspace.sh`, `_skeleton/` (§3.4). Git local inicializado, sem remoto e sem commit | `devfile.yaml` válido; `init-workspace.sh` testado em cópia temporária (idempotência e marcador); `git check-ignore` confirma que os dados são ignorados e o kit não. **Ainda não testado**: criar o workspace de fato no Dev Spaces |
-| 1b | Criar o workspace no Dev Spaces do cliente a partir da URL do Git (ou levar o kit por copiar e colar) e testar lá | Workspace sobe, `postStart` roda, teste de persistência passa, backup funciona |
+| 1b | Criar o workspace no Dev Spaces do cliente a partir da URL do Git (ou levar o kit por copiar e colar) e testar lá. **Ensaio no Dev Spaces do lab (28/11/2026):** kit levado com `oc cp` para `/projects/coding-agent-kit`, `init-workspace.sh` rodou e o marcador **sobreviveu a parar/iniciar** (storage `per-user`, PVC de 10 Gi). Falta repetir no ambiente do cliente | Workspace sobe, `postStart` roda, teste de persistência passa, backup funciona |
 | 2 | Migração dos **links HTML** | Links navegáveis por categoria no memory-bank |
 | 3 | Migração das **tarefas ativas** | Cada tarefa ativa com pasta, status e refs |
 | 4 | Migração da **base de conhecimento** | Seções 0100–0600 preenchidas com o essencial, com links cruzados |
@@ -219,7 +221,7 @@ Fim de sessão: o agente lembra de rodar `scripts/backup.sh` (e commit local, se
 
 Respondidas: backlog (ServiceNow), formatos de ID, hospedagem do kit (`github.ibm.com`), agentes no ambiente do cliente (StackSpot AI e Copilot), idioma (pt-BR), sem push para remoto no ambiente do cliente. Restam:
 
-1. **Persistência do workspace do cliente**: faça o teste da §3.2 (criar arquivo, reiniciar, rodar `init-workspace.sh`; `git --version`). Dá para baixar arquivos pela IDE? Quem controla o `devfile.yaml` de lá?
+1. **Persistência do workspace do cliente**: faça o teste da §3.2 (criar arquivo, reiniciar, rodar `init-workspace.sh`; `git --version`). Dá para baixar arquivos pela IDE? Quem controla o `devfile.yaml` de lá? *No Dev Spaces do lab o teste já passou (marcador mantido após parar/iniciar, storage `per-user`), mas isso **não vale para o cliente**, que pode ter outra política.*
 2. **Como o repositório chega ao Dev Spaces do cliente?** O Dev Spaces consegue clonar `github.ibm.com` (rede e credencial)? Se não, o kit vai por copiar e colar e o `devfile.yaml` é colado/importado manualmente.
 3. **Política de dados** (você não sabe ainda): sugiro perguntar ao gestor/segurança do projeto se StackSpot AI e Copilot podem receber conteúdo de itens, código e logs, e se há restrição para PII. Enquanto não houver resposta, a regra `0600-seguranca` assume o cenário **conservador**: sem dados de cliente, sem PII e sem segredos nos arquivos nem nos prompts.
 4. **Versões e recursos**: o Copilot do cliente é Chat no VS Code/IntelliJ ou também tem modo agente? O StackSpot AI é usado por plugin ou pelo portal? Isso define §3.3.
