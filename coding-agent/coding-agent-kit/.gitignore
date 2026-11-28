@@ -1,0 +1,13 @@
+# Backups gerados por scripts/backup.sh (contem dados do projeto)
+backups/
+
+# Lixo de sistema/editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Segredos (nunca versionar)
+.env
+.env.*
+*.pem
+*.key

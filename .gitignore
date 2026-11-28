@@ -1,0 +1,20 @@
+# Versiona o KIT (rules, scripts, templates, _skeleton). Ignora os DADOS do
+# projeto, que nunca podem sair do ambiente do cliente.
+
+# --- Dados do projeto ---
+coding-agent/coding-agent-kit/tasks/*
+!coding-agent/coding-agent-kit/tasks/_templates/
+coding-agent/coding-agent-kit/memory-bank/
+coding-agent/coding-agent-kit/inbox/
+coding-agent/coding-agent-kit/backups/
+
+# --- Marcador do teste de persistencia (gerado por init-workspace.sh) ---
+.persistencia-teste.txt
+
+# --- Segredos (nunca versionar) ---
+.env
+.env.*
+.secrets/
+*.key
+*.pem
+*.crt
