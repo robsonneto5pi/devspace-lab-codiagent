@@ -105,7 +105,7 @@ Comandos do devfile (Terminal > Run Task): `init-workspace`, `init-workspace-blo
 - Dados do projeto ficam **só no workspace**. Nada disso vai para o Git, e não deve sair do ambiente do cliente.
 - `bash scripts/backup.sh` gera `backups/agent-backup-<data>.tar.gz` com `tasks/`, `memory-bank/` e `inbox/`. Baixe-o pela IDE **somente para um local aprovado pelo cliente**.
 - No workspace do cliente, rode `init-workspace-bloquear-push` para desativar o push do remoto `origin`.
-- Segredos, tokens, dados pessoais e dados reais de clientes não entram em arquivos nem em prompts (`rules/0600-seguranca.md` sempre prevalece).
+- Segredos, tokens e chaves não entram em arquivos nem em prompts. Dados de clientes de incidentes são autorizados só com o endpoint corporativo configurado, e nunca em arquivos do kit (`rules/0600-seguranca.md` sempre prevalece).
 
 ## 6. Manutenção do kit
 

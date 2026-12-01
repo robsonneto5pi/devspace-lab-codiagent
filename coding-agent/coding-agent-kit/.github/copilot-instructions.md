@@ -12,7 +12,7 @@ Ao iniciar uma conversa ou quando o usuário usar um dos comandos de `AGENTS.md`
 
 Regras que valem sempre:
 
-- Nunca grave nem repita segredos, senhas, tokens, dados pessoais ou dados reais de clientes. A regra `rules/0600-seguranca.md` prevalece sobre todas as outras.
+- Nunca grave nem repita segredos, senhas, tokens ou chaves. Dados de clientes em incidentes e tarefas (CNPJ, nomes, valores) são autorizados pela política de dados, só com o endpoint corporativo configurado. A regra `rules/0600-seguranca.md` prevalece sobre todas as outras.
 - Não apague nem mova arquivos sem aprovação explícita do usuário.
 - Não invente informação. Se faltar, pergunte ou escreva `A CONFIRMAR`.
 - Faça mudanças pequenas e focadas.

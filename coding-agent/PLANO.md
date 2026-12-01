@@ -38,7 +38,7 @@ Um agente que atue como **assistente de Application Developer** em uma squad ág
 
 - **Storage efêmero** no Dev Spaces: tudo que não estiver persistido **some ao parar o workspace**. O `devfile.yaml` do `devspace-lab-codiagent` já pede `per-workspace`, mas a política do cluster do cliente pode não permitir. Isso precisa ser verificado (§3.2).
 - **Dois ambientes, agentes diferentes**: no lab há vários agentes via gateway ICA; no ambiente do cliente há **StackSpot AI e Copilot**. → Rules **agnósticas de ferramenta**: um `AGENTS.md` como ponto de entrada, e arquivos finos (`.github/copilot-instructions.md`, `CLAUDE.md`, `.clinerules`, etc.) apontando para ele. O gateway ICA **não** deve ser assumido no ambiente do cliente.
-- **Confidencialidade (cliente)**: não gravar segredos, tokens, dados de cliente/PII, nem dumps de produção. Dados do projeto **não saem do ambiente do cliente** (§3.1). Isso vira regra explícita (`0600-seguranca`). *A validar com a política do projeto.*
+- **Confidencialidade (cliente)**: não gravar segredos nem tokens, nem dumps de produção. Dados de clientes de incidentes e tarefas são autorizados pela política de dados (§9, item 3), só com o endpoint corporativo configurado. Dados do projeto **não saem do ambiente do cliente** (§3.1). Isso vira regra explícita (`0600-seguranca`).
 - **Chaves de API** ficam em Secret do cluster, nunca no repositório. O `.gitignore` da raiz também bloqueia `.env`, `.secrets/`, `*.key`, `*.pem` e `*.crt`.
 
 ### 3.1 Arquitetura em duas camadas (resposta ao "onde guardar?")
@@ -223,7 +223,7 @@ Respondidas: backlog (ServiceNow), formatos de ID, hospedagem do kit (`github.ib
 
 1. **Persistência do workspace do cliente**: faça o teste da §3.2 (criar arquivo, reiniciar, rodar `init-workspace.sh`; `git --version`). Dá para baixar arquivos pela IDE? Quem controla o `devfile.yaml` de lá? *No Dev Spaces do lab o teste já passou (marcador mantido após parar/iniciar, storage `per-user`), mas isso **não vale para o cliente**, que pode ter outra política.*
 2. **Como o repositório chega ao Dev Spaces do cliente?** O Dev Spaces consegue clonar `github.ibm.com` (rede e credencial)? Se não, o kit vai por copiar e colar e o `devfile.yaml` é colado/importado manualmente.
-3. **Política de dados** (você não sabe ainda): sugiro perguntar ao gestor/segurança do projeto se StackSpot AI e Copilot podem receber conteúdo de itens, código e logs, e se há restrição para PII. Enquanto não houver resposta, a regra `0600-seguranca` assume o cenário **conservador**: sem dados de cliente, sem PII e sem segredos nos arquivos nem nos prompts.
+3. **Política de dados** (**validada**, informada pelo usuário): os dados submetidos aos assistentes vão ao serviço corporativo da IBM configurado para o ambiente, e não são enviados intencionalmente às APIs públicas dos fornecedores; os agentes (Claude Code, Codex, Cline) são só interfaces clientes da API corporativa provisionada pela IBM. O fluxo completo (endpoint, localização e fornecedor do modelo, terceiros, integrações, retenção e uso) foi validado e os **dados sensíveis de incidentes e tarefas estão autorizados**. A `0600-seguranca` foi atualizada: autoriza dados de clientes (CNPJ, nomes, valores) **só com o endpoint corporativo configurado**, mantém a proibição de credenciais e de dados reais em arquivos do kit. *Registrar fonte e data da confirmação. Confirmar se vale também para Copilot e StackSpot AI, caso usem outro endpoint.*
 4. **Versões e recursos**: o Copilot do cliente é Chat no VS Code/IntelliJ ou também tem modo agente? O StackSpot AI é usado por plugin ou pelo portal? Isso define §3.3.
 5. **Volume e tipo** do material atual: quantas tarefas ativas e quais formatos (md, docx, pdf, e-mails, prints)?
 6. **Stack técnica** da squad (linguagens, frameworks, pipelines) para `0200-arquitetura` e `0500-padroes`.
@@ -234,7 +234,7 @@ Respondidas: backlog (ServiceNow), formatos de ID, hospedagem do kit (`github.ib
 |-------|-----------|
 | Perda de dados por storage efêmero no ambiente do cliente | Storage persistente (§3.2), `backup.sh` no fim de cada sessão, backup em local aprovado pelo cliente |
 | Vazamento de dado do cliente para o repositório externo (camada A) | Separação A/B (§3.1), `.gitignore` de dados, nome neutro, placeholders no kit, varredura de termos do cliente e `git add -n .` antes de qualquer push do kit |
-| Dado do cliente enviado a LLM não aprovado | Confirmar política (§9.3); enquanto isso, regra `0600-seguranca` conservadora bloqueia dados sensíveis/PII e segredos |
+| Dado do cliente enviado a LLM não aprovado | Política validada (§9.3) para o endpoint corporativo; `0600-seguranca` exige esse endpoint, bloqueia credenciais e dados reais no kit |
 | Copilot/StackSpot não seguem as rules como os agentes do lab | Instruções curtas e explícitas (§3.3), fluxos por comando simples, testar no ambiente do cliente na Fase 1b antes de migrar dados |
 | Sem commit local no ambiente do cliente (sem histórico) | `_CHANGELOG.md` por tarefa mantido pelo agente |
 | Kit diverge entre lab e ambiente do cliente | Alterações nas rules sempre no kit (A), e depois copiadas para o ambiente do cliente; versão no `AGENTS.md` |
