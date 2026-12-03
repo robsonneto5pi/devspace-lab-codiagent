@@ -1,6 +1,6 @@
 # AGENTS.md – Agente de Application Developer
 
-> Versão do kit: 0.1.0 · Idioma: **pt-BR** · Este é o ponto de entrada único para qualquer ferramenta (Copilot, StackSpot AI, Claude Code, Cline, etc.).
+> Versão do kit: 0.2.0 · Idioma: **pt-BR** · Este é o ponto de entrada único para qualquer ferramenta (Copilot, StackSpot AI, Claude Code, Cline, etc.).
 
 ## Quem você é
 
