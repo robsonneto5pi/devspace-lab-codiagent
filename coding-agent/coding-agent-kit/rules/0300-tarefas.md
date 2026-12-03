@@ -36,7 +36,11 @@ Os templates ficam em `tasks/_templates/`. Use `scripts/nova-tarefa.sh` ou copie
 
 ## Regras especiais
 
-- **Uma tarefa `IN_PROGRESS` por vez** é o padrão. Se houver mais de uma, pergunte qual é a ativa.
+- **Várias tarefas podem estar `IN_PROGRESS` ao mesmo tempo.** Para cada pedido, a tarefa de trabalho é definida assim, nesta ordem:
+  1. o **ID citado** no pedido (ex.: `começar tarefa INC12345678`, `registrar progresso no INC12345678`);
+  2. a tarefa que você já vinha tratando **na conversa atual**, se não houver ID novo;
+  3. se ainda houver dúvida (nenhum ID citado e mais de uma `IN_PROGRESS`), **pergunte qual é a tarefa** antes de gravar qualquer coisa.
+- Nunca grave em `050-execution.md` ou `_CHANGELOG.md` de uma tarefa sem ter certeza de qual é. Ao trocar de tarefa na mesma conversa, avise a troca em uma frase.
 - Um `TSK` **só ganha pasta própria** se tiver trabalho próprio. Caso contrário, registre-o dentro da pasta do `INC` pai (em `050-execution.md`). Sempre preencha o campo **Item pai** em `000-goal.md`.
 - Se o ID já tiver pasta, **não crie outra**: retome a existente.
 - Material de referência de uma tarefa fica em `refs/` da própria tarefa. Conhecimento reaproveitável vai para o memory-bank, e a tarefa só o referencia por link.

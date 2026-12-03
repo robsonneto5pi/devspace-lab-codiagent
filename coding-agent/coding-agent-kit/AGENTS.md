@@ -33,7 +33,7 @@ Se a sua ferramenta **não consegue ler arquivos do workspace**, peça ao usuár
 |---------------|--------------|
 | `nova tarefa <ID> <título>` | Cria `tasks/<ID>-<slug>/` a partir dos templates (rule `0300`) |
 | `começar tarefa <ID>` | Lê goal e refs, atualiza análise e plano, status `IN_PROGRESS` |
-| `registrar progresso` | Atualiza `050-execution.md` e `_CHANGELOG.md` da tarefa ativa |
+| `registrar progresso [ID]` | Atualiza `050-execution.md` e `_CHANGELOG.md` da tarefa indicada pelo ID, ou da que está em andamento na conversa (rule `0300`) |
 | `concluir tarefa <ID>` | Status `DONE` e **propõe** promoção de conhecimento (rule `0400`) |
 | `organize o inbox` | Classifica, propõe destinos em tabela e só move após aprovação |
 | `update memory bank` | Revisa e atualiza as seções afetadas |
